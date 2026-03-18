@@ -6,13 +6,6 @@ import pojo.User;
 import static data.Urls.*;
 
 public class UserMethods {
-    @Step("API Авторизация пользователя")
-    public static Response loginUser(User user) {
-        return spec()
-                .body(user)
-                .when()
-                .post(USER_AUTH);
-    }
 
     @Step("API Удаление пользователя")
     public static void deleteUser(String accessToken) {
@@ -23,10 +16,14 @@ public class UserMethods {
     }
 
     @Step("API Создание нового пользователя")
-    public static void createUser(User user) {
-        spec()
+    public static Response createUser(User user) {
+        return spec()
             .body(user)
             .when()
             .post(USER_REGISTER);
+    }
+
+    public static String extractAccessToken(Response response) {
+        return response.then().log().all().extract().path("accessToken").toString();
     }
 }

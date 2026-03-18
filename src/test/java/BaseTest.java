@@ -2,13 +2,13 @@ import data.BrowserFactory;
 import data.UserMethods;
 import data.UserRandomizer;
 import io.qameta.allure.Step;
-import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
 import pojo.User;
 
 public class BaseTest {
+    protected String accessToken;
     User user;
 
     WebDriver driver;
@@ -22,6 +22,10 @@ public class BaseTest {
     @AfterEach
     @Step("Удаляем профиль пользователя и закрываем браузер")
     public void tearDown() {
+        if (accessToken != null) {
+            UserMethods.deleteUser(accessToken);
+            accessToken = null;
+        }
         driver.quit();
     }
 }
